@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Shikimori: Latest Episodes
 // @namespace    shiki-latest-episodes
-// @version      1.14
+// @version      1.15
 // @description  Replaces the home page “Currently Airing” block with the 8 most recently aired episodes (newest on the left), with filters
 // @match        https://shikimori.io/*
 // @run-at       document-idle
@@ -1578,8 +1578,11 @@
       + `<span class="sle-badge-time">${esc(when)}</span>`;
     badge.removeAttribute('title');
   }
+  
+  const fmtScore = (s) => (/\.\d{3,}/.test(s) ? String(Math.round(s * 100) / 100) : s);
 
   function buildCard(a, future = false) {
+    a = { ...a, score: fmtScore(a.score) };
     const { template, tpl } = current;
     const card = template.cloneNode(true);
     card.setAttribute('data-sle-card', '');
@@ -1642,7 +1645,7 @@
       while ((node = walker.nextNode())) {
         if (!/\d/.test(node.nodeValue)) continue;
         if (+a.score > 0 && !done) {
-          node.nodeValue = node.nodeValue.replace(/\d{1,2}(\.\d{1,2})?/, a.score);
+          node.nodeValue = node.nodeValue.replace(/\d+(\.\d+)?/, a.score);
           done = true;
         }
       }
@@ -1653,8 +1656,8 @@
     const kindLabels = ALL_KIND_LABELS;
     for (const el of leaves(card)) {
       const t = el.textContent.trim();
-      if (/^★?\s*\d{1,2}(\.\d{1,2})?$/.test(t) && !el.closest('.collection_score') && t !== a.year) {
-        if (+a.score > 0) el.textContent = el.textContent.replace(/\d{1,2}(\.\d{1,2})?/, a.score);
+      if (/^★?\s*\d{1,2}(\.\d+)?$/.test(t) && !el.closest('.collection_score') && t !== a.year) {
+        if (+a.score > 0) el.textContent = el.textContent.replace(/\d+(\.\d+)?/, a.score);
         else el.remove();
       } else if (kindLabels.includes(t)) {
         el.textContent = T().kinds[a.kind] || a.kind || t;
