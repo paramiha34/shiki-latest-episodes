@@ -3,7 +3,7 @@
 // @name:en      Shikimori: Latest Episodes
 // @name:ru      Shikimori: Последние серии
 // @namespace    shiki-latest-episodes
-// @version      1.16
+// @version      1.17
 // @description  Replaces the home page “Currently Airing” block with the 8 most recently aired episodes (newest on the left), with filters
 // @description:en  Replaces the home page “Currently Airing” block with the 8 most recently aired episodes (newest on the left), with filters
 // @description:ru  Заменяет блок «Сейчас на экранах» на главной Шикимори на 8 последних вышедших серий (новые слева), с фильтрами
