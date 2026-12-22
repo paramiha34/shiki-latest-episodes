@@ -1,12 +1,13 @@
 // ==UserScript==
 // @name         Shikimori: Latest Episodes
 // @namespace    shiki-latest-episodes
-// @version      1.15
+// @version      1.16
 // @description  Replaces the home page “Currently Airing” block with the 8 most recently aired episodes (newest on the left), with filters
 // @match        https://shikimori.io/*
 // @run-at       document-idle
 // @grant        none
 // @author       paramiha34
+// @license      MIT
 // @homepageURL  https://github.com/paramiha34/shiki-latest-episodes
 // @supportURL   https://github.com/paramiha34/shiki-latest-episodes/issues
 // @downloadURL  https://github.com/paramiha34/shiki-latest-episodes/raw/main/shiki-latest-episodes.user.js
